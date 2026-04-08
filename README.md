@@ -1,67 +1,96 @@
-# 🧺 Household Resource Management Agent (RL-Based)
+# RL Household Agent
 
-## 📌 Overview
-This project implements a Reinforcement Learning-inspired environment to optimize household resource usage by minimizing food waste and improving decision-making.
+## About
 
----
+This project is a simple implementation of a household resource management system using a Reinforcement Learning idea.
 
-## 🧠 Problem Statement
-Food waste in households occurs due to poor planning and lack of prioritization. Items like milk and vegetables expire quickly, leading to financial and environmental loss.
+The agent decides which item to consume daily based on priority. The aim is to reduce waste and use items efficiently.
 
 ---
 
-## 💡 Solution
-This project introduces an intelligent agent that:
-- Tracks food items and their expiry
-- Makes daily consumption decisions
-- Uses a reward-based system to minimize waste
+## Problem
+
+In daily life, we often forget to use items before they expire (like milk or vegetables).
+This project simulates a system that helps in choosing what to use first.
 
 ---
 
-## ⚙️ How It Works
+## Approach
 
-### 🔹 State
-- Milk, Rice, Vegetables (with expiry days)
-- Budget
+* Each day the agent checks available items
+* It selects one item to consume
+* Rewards are given based on priority
 
-### 🔹 Actions
-- Consume one item per day
-
-### 🔹 Reward System
-- +10 → Consuming high-risk items
-- -2 → Low-priority consumption
-- -15 → Food wastage
+Milk and vegetables have higher priority because they expire faster.
+Rice has low priority because it lasts longer.
 
 ---
 
-## 🚀 Advanced Features
-- Priority scoring system (based on expiry)
-- Risk prediction (future spoilage awareness)
-- Multi-day simulation
-- Explainable AI decisions
+## Files
+
+* env.py → environment logic
+* tasks.py → different task levels
+* grader.py → calculates score
+* inference.py → runs the agent
+* openenv.yaml → config file
+* Dockerfile → for container setup
 
 ---
 
-## 📊 Sample Output
-Day 1:
-Action: milk
-Reward: 10
-Reason: High urgency: Milk expires soon
+## Tasks
+
+* Easy → clear priorities
+* Medium → slightly mixed
+* Hard → more random / tricky
 
 ---
 
-## 🌍 Impact
-- Reduces food waste
-- Helps budget management
-- Can be extended to smart kitchen systems
+## How to Run
+
+Install dependencies:
+
+```
+pip install -r requirements.txt
+```
+
+Run tasks:
+
+```
+python tasks.py
+```
+
+Run grading:
+
+```
+python grader.py
+```
+
+Run inference:
+
+```
+python inference.py
+```
 
 ---
 
-## 🛠 Tech Stack
-- Python
-- Reinforcement Learning Concepts
+## Output Example
+
+```
+[START] task=easy env=household_env model=baseline-agent
+[STEP] step=1 action=milk reward=10.00 done=false
+[STEP] step=2 action=vegetables reward=10.00 done=false
+[STEP] step=3 action=rice reward=10.00 done=true
+[END] success=true steps=3 score=0.60
+```
 
 ---
 
-## 🏆 Conclusion
-This project demonstrates how AI-driven decision systems can solve real-world household problems using optimization and intelligent planning.
+## Notes
+
+* Simple logic used (priority-based)
+* Can be improved using actual RL algorithms
+* Works for demonstration purpose
+
+---
+
+

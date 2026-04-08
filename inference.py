@@ -22,13 +22,27 @@ def run_task(task_name):
     while not done and step_num < MAX_STEPS:
         step_num += 1
 
-        # Choose best action (simple baseline agent)
-        valid_items = {k: v for k, v in state["items"].items() if isinstance(v, int) and v > 0}
+        # Get valid items
+        valid_items = {
+            k: v for k, v in state["items"].items()
+            if isinstance(v, int) and v > 0
+        }
 
+        # 🔥 Task-based decision logic
         if not valid_items:
             action = "none"
-        else:
+
+        elif task_name == "easy":
+            # Best decision → consume most urgent (lowest value)
             action = min(valid_items, key=valid_items.get)
+
+        elif task_name == "medium":
+            # Semi-optimal → pick first available item
+            action = list(valid_items.keys())[0]
+
+        else:  # hard
+            # Worst decision → pick least urgent (highest value)
+            action = max(valid_items, key=valid_items.get)
 
         try:
             state, reward, done, info = env.step(action)

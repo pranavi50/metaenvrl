@@ -1,0 +1,35 @@
+name: household_resource_env
+description: RL environment for household food consumption, budget management, and waste reduction
+version: 1.0
+
+environment:
+  entry_point: env:HouseholdEnv
+
+tasks:
+  - name: easy
+    description: Choose correct item to consume based on expiry
+  - name: medium
+    description: Manage consumption over multiple days to reduce waste
+  - name: hard
+    description: Optimize long-term decisions with minimal waste and better rewards
+
+action_space:
+  type: discrete
+  actions:
+    - milk
+    - rice
+    - vegetables
+
+observation_space:
+  type: dict
+  properties:
+    day:
+      type: integer
+    items:
+      type: dict
+    budget:
+      type: integer
+
+reward:
+  range: [-20, 10]
+  description: Positive reward for preventing waste, negative for poor decisions and expired items
